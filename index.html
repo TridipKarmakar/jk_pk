@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kolkata Data Engineer — 20-week proof-of-skill playbook</title>
+<style>
+:root{--bg:#f6f5f2;--panel:#fff;--ink:#1d1d1b;--muted:#6b6a65;--line:#e4e2dc;--accent:#1f5f8b;--accent-soft:#e7f1fb;--ok:#2e7d32;--ok-soft:#e5f4e4;--warn:#b26a00;--warn-soft:#f9eeda;--bad:#b3261e;--chip:#f0efec}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--panel:#1d1d1b;--ink:#ecebe6;--muted:#a3a29c;--line:#33322e;--accent:#7ab8e6;--accent-soft:#1b2c3a;--ok:#7cc583;--ok-soft:#1d2e1f;--warn:#e6b45c;--warn-soft:#352a17;--bad:#f08a82;--chip:#2a2926}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--accent)}code{background:var(--chip);padding:1px 5px;border-radius:4px;font-size:12.5px}
+.top{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.top b{font-size:15px}.top .bar{flex:1 1 200px;height:8px;background:var(--chip);border-radius:5px;overflow:hidden}.top .bar i{display:block;height:100%;background:var(--ok);width:0}
+.top nav{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12.5px}.top nav a{text-decoration:none}
+main{max-width:1100px;margin:0 auto;padding:14px 16px 70px}
+h1{font-size:23px;margin:6px 0 2px}h2{font-size:19px;margin:0 0 6px}h3{font-size:15px;margin:16px 0 6px}h4{font-size:13.5px;margin:12px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+p{margin:6px 0 10px}.muted{color:var(--muted)}.small{font-size:12.5px}.lead{font-size:15.5px;font-weight:500}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}.callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--chip)}
+.tw{overflow-x:auto}
+ul,ol{margin:4px 0 8px;padding-left:22px}li{margin:3px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--chip);margin-right:4px;white-space:nowrap}
+.tag.must{background:var(--ok-soft);color:var(--ok)}.tag.should{background:var(--accent-soft);color:var(--accent)}.tag.light{background:var(--warn-soft);color:var(--warn)}
+.proj{border:1px solid var(--line);border-radius:10px;padding:4px 18px 12px;margin:14px 0}
+.proj>h3{margin-top:12px;font-size:17px}
+pre{background:var(--chip);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.45;margin:6px 0}
+details{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--panel)}
+details>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+details>summary .wk{color:var(--muted);font-weight:400;font-size:12.5px}
+details>summary .pc{margin-left:auto;color:var(--muted);font-weight:400;font-size:12.5px}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details .in{padding:6px 14px 10px}
+.item{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:4px 0;font-size:14px}
+.item input{width:17px;height:17px;margin-top:3px;accent-color:var(--ok)}
+.item.done span.t{color:var(--muted);text-decoration:line-through}
+.kind{font-size:11px;padding:0 7px;border-radius:999px;margin-right:6px;background:var(--chip);color:var(--muted)}
+.kind.build{background:var(--accent-soft);color:var(--accent)}.kind.learn{background:var(--ok-soft);color:var(--ok)}.kind.proof{background:var(--warn-soft);color:var(--warn)}.kind.apply{background:#efedff;color:#5b4bc4}
+button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-in">
+  <b>Kolkata DE playbook</b>
+  <div class="bar" title="overall progress"><i id="ovBar"></i></div><span class="small muted" id="ovTxt">0%</span>
+  <nav><a href="#why">Why not a fresher</a><a href="#map">Resume→JD map</a><a href="#skills">Skills</a><a href="#p1">P1</a><a href="#p2">P2</a><a href="#p3">P3</a><a href="#weeks">Weeks</a><a href="#repo">Repo std</a><a href="#resume">Resume</a><a href="#apply">Apply</a><a href="#interview">Interview</a></nav>
+</div></div>
+
+<main>
+<h1>Kolkata Data Engineer — 20-week proof-of-skill playbook</h1>
+<div class="muted small">Built from your Aug 2026 resume, the main roadmap (<a href="../index.html">../index.html</a>) and 262 live JDs (40 Kolkata) scraped 7 Dec 2026. Week 1 = 7 Dec 2026; week 20 ends 25 Apr 2027.</div>
+
+<section id="why">
+  <h2>1. The goal, and why this plan does not read as a fresher</h2>
+  <p class="lead">Target title: <b>Data Engineer / Analytics Engineer (3–7 yrs band)</b>. Kolkata JDs ask a median of 5 years minimum. You have 7+ years of data work in construction, ERP and finance, so you compete as an experienced analyst who now ships pipelines, not as a graduate.</p>
+  <p>Recruiters read a fresher from four signals. This plan removes each one:</p>
+  <div class="tw"><table>
+    <tr><th>Fresher signal</th><th>What replaces it</th><th>Proof a recruiter can open</th></tr>
+    <tr><td>Tutorial projects on Titanic or taxi data</td><td>Projects born from your real work: ACC issue tracking, D365 Business Central migration reconciliation, project MIS</td><td>Repo with a "Business context" section naming the real problem you solved at work</td></tr>
+    <tr><td>Happy-path code that only runs once</td><td>Idempotent loads, retries, logging, data-quality tests, failure injection, run-books</td><td>CI badge, <code>RUNBOOK.md</code>, an incident log with 3 post-mortems</td></tr>
+    <tr><td>No numbers</td><td>Measured before/after: rows/sec, runtime, cost, defect catch rate, reconciliation variance</td><td>A <code>METRICS.md</code> in each repo with reproducible commands</td></tr>
+    <tr><td>Skills listed, none defended</td><td>Every skill on the resume maps to a repo file you can explain line by line</td><td>Explain-every-line recording; ADRs (decision records) with trade-offs</td></tr>
+  </table></div>
+  <div class="callout warn"><b>Honesty rule.</b> Public repos use synthetic data you generate yourself. Never publish PS Group or ADMS data, code or screenshots. Say "the production version ran at work; this is a rebuild on synthetic data". Put numbers only from runs you actually did. Invented metrics get caught in the first technical round.</div>
+  <div class="callout"><b>Capacity check.</b> 20 weeks × ~15 hrs ≈ 300 hrs. That fits three focused projects and one certification, not four. Cuts are pre-agreed in each project (marked <i>cut first</i>).</div>
+</section>
+
+<section id="map">
+  <h2>2. Your resume, mapped to what Kolkata JDs ask</h2>
+  <p class="muted small">Left column is from your resume. Middle column is JD wording seen in the Kolkata listings. Right column is the project that proves it.</p>
+  <div class="tw"><table>
+    <tr><th>Your real experience</th><th>Kolkata JD line it matches</th><th>Proved in</th></tr>
+    <tr><td>Power BI + SQL dashboards on data pulled from Autodesk Construction Cloud (ACC)</td><td>"Work with analytical databases and warehouses to support BI and reporting"</td><td>P1</td></tr>
+    <tr><td>Converted unstructured site updates into structured, reportable data</td><td>"Implement ingestion pipelines using APIs, databases, event streams and files"</td><td>P1</td></tr>
+    <tr><td>Issue tracking with ownership, escalation flow and SLA monitoring in ACC</td><td>"Implement monitoring, logging, error handling and automated recovery"</td><td>P3</td></tr>
+    <tr><td>Month-on-month project data for comparative progress analysis</td><td>"Design and build data models (lakehouse / warehouse)"; incremental loads, SCD</td><td>P1, P2</td></tr>
+    <tr><td>D365 Business Central rollout: validated GL structures, master data, stock migration (gold, silver, gemstones)</td><td>"Ensure data quality, consistency, reliability and governance"; "migrate and reconcile"</td><td>P2</td></tr>
+    <tr><td>Reconciled finance and production data; variance analysis; audit reports; worked with DBAs on daily discrepancies</td><td>"Implement data quality frameworks, profiling and monitoring"</td><td>P2, P3</td></tr>
+    <tr><td>MS SQL Server extraction and analysis</td><td>"Optimizing SQL queries, indexing and database performance"</td><td>P1 (SQL), P2 (tuning)</td></tr>
+    <tr><td>QCD / COPQ risk assessment, phase-out analysis</td><td>"Collaborate with business stakeholders to translate requirements into technical designs"</td><td>All three: business-context sections and STAR stories</td></tr>
+    <tr><td>Microsoft Fabric, AZ-900, DP-300 in progress</td><td>"Lakehouses using Microsoft Fabric, Azure Databricks, Snowflake and AWS"</td><td>P2 (Azure), P3 (Snowflake)</td></tr>
+    <tr><td>IIT Madras BS Data Science, CGPA 8.0</td><td>Degree-in-progress signal, offsets the B.Com in screens</td><td>Resume top; mention Python/SQL/ML coursework</td></tr>
+  </table></div>
+  <p class="small muted">Gap: your resume does not mention CMC-Ops, the internal data platform in your main roadmap. Add it to resume v2 (week 7) only after you confirm with your manager what can be said.</p>
+</section>
+
+<section id="skills">
+  <h2>3. Skills to acquire, in order, with a "done when" test</h2>
+  <p class="muted small">% = share of Kolkata listings mentioning it (n=40). A skill counts as acquired only when you pass its test with AI in explain-only mode.</p>
+  <div class="tw"><table>
+    <tr><th>#</th><th>Skill (Kolkata %)</th><th>Priority</th><th>Done when</th><th>Where used</th></tr>
+    <tr><td>1</td><td>SQL (75%)</td><td><span class="tag must">must</span></td><td>LeetCode SQL 50 finished; you write a 3-CTE query with a window function, from blank, in 15 min; you read an EXPLAIN plan and name the slow step</td><td>P1, P2, P3</td></tr>
+    <tr><td>2</td><td>Python (70%)</td><td><span class="tag must">must</span></td><td>Write a module with typing, logging, retries and pytest from blank in 45 min; 20 easy/medium problems solved with no AI</td><td>P1</td></tr>
+    <tr><td>3</td><td>Data quality (62%)</td><td><span class="tag must">must</span></td><td>You can list 6 check types, show them failing on seeded bad data, and explain quarantine vs fail-fast</td><td>P1, P2, P3</td></tr>
+    <tr><td>4</td><td>Data modelling (55%) + warehousing (48%)</td><td><span class="tag must">must</span></td><td>Draw a star schema from a business process in 20 min: grain, facts, dims, SCD2; defend one trade-off</td><td>P1, P2</td></tr>
+    <tr><td>5</td><td>Spark / PySpark (50% / 40%)</td><td><span class="tag must">must</span></td><td>Explain narrow vs wide transformations, shuffle, broadcast join; fix a skewed join and show before/after runtime</td><td>P2</td></tr>
+    <tr><td>6</td><td>Databricks + Delta + lakehouse (35%)</td><td><span class="tag must">must</span></td><td>Bronze/silver/gold with MERGE-based incremental load and SCD2; Databricks Data Engineer Associate passed</td><td>P2</td></tr>
+    <tr><td>7a</td><td>Azure (42%)</td><td><span class="tag should">should</span></td><td>ADF pipeline with parameter + trigger running a notebook; ADLS layout; Key Vault concepts</td><td>P2, P3</td></tr>
+    <tr><td>7b</td><td><b>AWS (52% — most named cloud in Kolkata)</b>: S3, IAM, Glue, Athena, Redshift</td><td><span class="tag must">must (hands-on, small)</span></td><td>On a free-tier account with a billing alarm: land P1 files in S3, query with Athena, run one Glue job that repeats a P2 silver step, load marts into Redshift Serverless or Athena tables. Say the Azure ↔ AWS mapping aloud without notes. About 2 hrs/week for 8 weeks.</td><td>P2 (AWS leg), P3</td></tr>
+    <tr><td>8</td><td>Airflow (30%)</td><td><span class="tag should">should</span></td><td>One DAG with retries, SLA and backfill, running in Docker Compose</td><td>P3</td></tr>
+    <tr><td>9</td><td>Snowflake (35%)</td><td><span class="tag should">should</span></td><td>Load marts, use a virtual warehouse sensibly, show time travel and one clustering or caching experiment</td><td>P3</td></tr>
+    <tr><td>10</td><td>Git + CI/CD (32% / 30%)</td><td><span class="tag should">should</span></td><td>PR workflow, 40+ small commits over weeks, GitHub Actions running pytest and data tests on every push</td><td>All</td></tr>
+    <tr><td>11</td><td>Performance tuning (20%)</td><td><span class="tag should">should</span></td><td>One written before/after with numbers: indexes in SQL, partitioning and file size in Spark</td><td>P1, P2</td></tr>
+    <tr><td>12</td><td>dbt (15%), Docker (10%)</td><td><span class="tag light">light</span></td><td>dbt: staging, marts and tests in one week. Docker: one Dockerfile and Compose file. No more.</td><td>P1, P3</td></tr>
+    <tr><td>13</td><td>GenAI / LLM (10%)</td><td><span class="tag light">light</span></td><td>Optional 1-week add-on: read-only text-to-SQL on P1 marts with guardrails and a 30-question eval</td><td>P1 add-on</td></tr>
+  </table></div>
+  <p><b>Dropped for Kolkata:</b> FastAPI (0%), Kafka (15%), Fabric hands-on (18%), ML (15%). Revisit after an offer.</p>
+</section>
+
+<!-- P1 -->
+<section id="p1">
+  <h2>4. The three projects, step by step</h2>
+  <p class="lead">One story across all three: <i>"I take messy construction and ERP operational data, make it trustworthy, and keep it reliable in production."</i> That story is true of your last 7 years.</p>
+
+  <div class="proj">
+    <h3>P1 · Project Controls Data Platform <span class="tag">weeks 1–8</span><span class="tag must">flagship</span></h3>
+    <p><b>Origin (resume):</b> Power BI and SQL dashboards on ACC data; issue tracking with ownership and escalation; unstructured site updates turned into structured data; month-on-month progress data.</p>
+    <p><b>Business problem:</b> Site teams send progress in Excel sheets with inconsistent names and dates, and issues arrive from a ticket system. Head Office needs one trusted view of progress, delays and open issues per project, refreshed daily.</p>
+    <h4>Synthetic data (you generate it, seeded and documented)</h4>
+    <ul>
+      <li>25 projects, 200 activities each (MasterFormat/Uniformat-style codes), 18 months of monthly progress, 600 procurement lines.</li>
+      <li>A mock REST API (small local Flask or FastAPI-free <code>http.server</code> script) returning paginated <b>issues</b> and <b>RFIs</b> with owner, status, due date, SLA class. Include 429/500 errors on purpose.</li>
+      <li>Excel MIS files from "site teams" with a <b>defect catalogue</b> you write in <code>docs/defects.md</code>: duplicate rows, trailing spaces, "Phase-2"/"phase 2" variants, dates as text, negative quantities, missing project IDs, late files.</li>
+    </ul>
+    <h4>Build steps</h4>
+    <ol>
+      <li><b>Repo and skeleton:</b> <code>src/</code>, <code>tests/</code>, <code>docs/</code>, <code>sql/</code>, <code>.github/workflows/</code>. Commit the README with the problem statement before any code.</li>
+      <li><b>Generator:</b> <code>generate_data.py</code> with a fixed seed. Output Excel files and the API fixtures. Test that the same seed gives identical files.</li>
+      <li><b>Ingestion, files:</b> read Excel into a <code>raw</code> schema untouched, add <code>_source_file</code>, <code>_loaded_at</code>, <code>_row_hash</code>. Reloading the same file must not duplicate rows (idempotent, keyed on hash).</li>
+      <li><b>Ingestion, API:</b> paginate, retry with backoff on 429/500, log each call, stop cleanly after N failures, persist a high-water mark so the next run loads only new or changed issues.</li>
+      <li><b>Data quality v1:</b> 6 check types (not null, unique, accepted values, range, referential, row-count reconciliation). Failing rows go to a <code>quarantine</code> table with the rule name, never silently dropped. A summary table records pass/fail per run.</li>
+      <li><b>Model:</b> Kimball star in Postgres (or SQL Server Developer to match your stack): <code>fact_progress</code>, <code>fact_issue</code>, <code>fact_procurement</code>, <code>dim_project</code>, <code>dim_activity</code>, <code>dim_contractor</code>, <code>dim_date</code>. Write the grain of each fact in the ERD.</li>
+      <li><b>Transform:</b> staging and marts in dbt Core (light: one week) with <code>unique</code>, <code>not_null</code>, <code>relationships</code> and 3 custom tests. <i>If short on time, do marts as plain SQL scripts with pytest instead.</i></li>
+      <li><b>SQL tuning:</b> pick the slowest dashboard query, show the plan, add an index or rewrite, record before/after in <code>METRICS.md</code>.</li>
+      <li><b>Dashboard:</b> Power BI on the marts: progress vs plan, issue ageing, SLA breaches, DQ scorecard page. This is your existing strength, so spend 1 day, not 1 week.</li>
+      <li><b>Docker + CI:</b> one Compose file (Postgres + ingestion). GitHub Actions: lint, pytest, dbt test on a small seed dataset. Add the badge.</li>
+      <li><b>Docs:</b> architecture diagram, ERD, 3 ADRs (e.g. "why idempotency via row hash", "why quarantine over fail-fast"), <code>AI_LOG.md</code>, 2-min demo video.</li>
+    </ol>
+    <h4>Production-grade touches that mark you as non-fresher</h4>
+    <ul><li>Idempotent reloads and a restart-after-failure test.</li><li>Quarantine with rule names and a DQ trend over runs.</li><li>Structured logs and a non-zero exit code on failure.</li><li>Secrets only from environment variables; <code>.env.example</code> committed.</li><li>Defect catalogue where each defect has a test that catches it.</li></ul>
+    <h4>Proof artifacts and numbers to publish</h4>
+    <p>Defect catch rate (e.g. 12 of 12 seeded defects caught), reload test result, ingestion rows/sec, slowest query before/after, test count, CI runtime. Fill with your real numbers.</p>
+    <h4>JD lines it satisfies</h4>
+    <p class="small">Ingestion from APIs and files · data quality framework · data models · SQL optimisation · GitHub CI · documentation · BI and reporting.</p>
+    <h4>Interview story</h4>
+    <p class="small">"At work I turned site-team updates into structured data for Power BI. I rebuilt that pattern properly on synthetic data: raw layer, idempotent loads, quarantine for bad rows, a star schema and tests in CI. Here is the defect list and which test catches each one."</p>
+  </div>
+
+  <div class="proj" id="p2">
+    <h3>P2 · ERP Migration Reconciliation Lakehouse <span class="tag">weeks 9–14</span><span class="tag must">cloud + Spark</span></h3>
+    <p><b>Origin (resume):</b> D365 Business Central rollout at ADMS: validated GL structures, master data and stock migration (gold, silver, gemstones); reconciled finance and production data; variance and audit reports; resolved daily discrepancies with the DBA team.</p>
+    <p><b>Business problem:</b> A legacy system and a new ERP both hold stock and ledger data. Before go-live you must prove they agree, find every mismatch, explain each one, and keep proving it daily during parallel run.</p>
+    <h4>Synthetic data</h4>
+    <ul>
+      <li>Generic "precious-metal and gem inventory" so no employer data is implied: 5,000 items with weight, purity, unit, location; 2 years of stock movements (~2M rows); a chart of accounts with ~300 GL accounts and ~500k postings.</li>
+      <li>Two sources: <code>legacy</code> (CSV exports, loose types, local codes) and <code>erp</code> (JSON-like API dumps, new codes). A code-mapping table between them.</li>
+      <li>Seeded mismatches, logged in <code>docs/mismatch_catalogue.md</code>: rounding differences, unit conversion errors (grams vs tola), wrong purity code, missing opening balance, posting-date cut-off differences, duplicate GL postings.</li>
+    </ul>
+    <h4>Build steps (Databricks Free Edition + ADLS or DBFS; ADF added in step 8)</h4>
+    <ol>
+      <li><b>Bronze:</b> land both sources as Delta tables with schema enforcement and ingest metadata. Bad files go to a rejects table.</li>
+      <li><b>Silver, standardise:</b> clean types, apply the code mapping, convert units, normalise purity. Document each rule.</li>
+      <li><b>Silver, item master as SCD2:</b> track purity, location and status changes with <code>valid_from</code>, <code>valid_to</code>, <code>is_current</code>, using Delta <code>MERGE</code>. Test with a change that arrives late.</li>
+      <li><b>Incremental loads:</b> process only new movements using a watermark; prove a re-run of the same day changes nothing.</li>
+      <li><b>Gold, reconciliation marts:</b> stock variance by item, purity and location; GL variance by account and period; "explained vs unexplained" split using the mismatch rules.</li>
+      <li><b>Reconciliation scorecard:</b> match rate, variance value, top 10 unexplained items, trend per day. Check it flags every seeded mismatch.</li>
+      <li><b>Performance tuning, measured:</b> deliberately start with many small files and a skewed join. Fix with <code>OPTIMIZE</code>, partitioning, broadcast and repartition. Record runtime and shuffle size before/after.</li>
+      <li><b>Orchestrate with ADF:</b> a pipeline with a parameter (run date) and a schedule trigger that runs the Databricks notebook; add retry and a failure path. Store secrets via Key Vault concepts.</li>
+      <li><b>AWS leg (small, hands-on):</b> in an AWS free-tier account with a billing alarm set first, land the gold or silver files in S3, query them with Athena, and re-implement one silver transformation as a Glue job. Compare runtime, code and cost with the Databricks version in an ADR.</li>
+      <li><b>Cost note:</b> estimate monthly cost at 10x data on Azure and on AWS (S3, Glue, Redshift) and record which you would choose and why.</li>
+      <li><b>Docs:</b> architecture diagram, run log, mismatch catalogue with detection result, README with the AI-assist log. Post #2 on LinkedIn.</li>
+    </ol>
+    <h4>Production-grade touches</h4>
+    <ul><li>SCD2 with a late-arriving change test.</li><li>Idempotent incremental merge.</li><li>Reconciliation that explains variances, not just counts them.</li><li>Measured tuning, not "I used Spark".</li></ul>
+    <h4>Proof artifacts and numbers to publish</h4>
+    <p>Seeded mismatches detected (x of y), unexplained variance after rules, runtime before/after tuning, shuffle size, file count before/after, cost estimate at 10x.</p>
+    <h4>JD lines it satisfies</h4>
+    <p class="small">PySpark + SQL pipelines on Databricks and ADF · lakehouse design · data quality and governance · migration and reconciliation · performance and cost optimisation.</p>
+    <h4>Interview story</h4>
+    <p class="small">"I worked on a Business Central migration reconciling finance and stock. I rebuilt it as a lakehouse: legacy vs ERP, SCD2 on the item master, a reconciliation mart that explains variance. Tuning cut runtime from X to Y by fixing small files and a skewed join."</p>
+    <div class="callout warn">Do not describe P2 as the work you did at ADMS. Say it is modelled on that experience with synthetic data.</div>
+  </div>
+
+  <div class="proj" id="p3">
+    <h3>P3 · Issue-SLA Monitor with Airflow and Snowflake <span class="tag">weeks 15–18</span><span class="tag should">orchestration + reliability</span></h3>
+    <p><b>Origin (resume):</b> structured issue tracking in ACC with ownership tagging, escalation from site to Head Office, and SLA monitoring; QCD/COPQ close-out risk; phase-out analysis.</p>
+    <p><b>Business problem:</b> Open issues age silently. Leadership needs a daily pipeline that scores issues by SLA, flags escalations, and proves the pipeline itself ran on time with fresh data.</p>
+    <h4>Build steps</h4>
+    <ol>
+      <li><b>Reuse P1 issue data.</b> Add a daily snapshot generator so ageing and breaches change over time.</li>
+      <li><b>Airflow in Docker Compose:</b> one DAG: extract → load to Snowflake (free trial) → transform → DQ checks → publish. Set retries, <code>sla</code>, and a backfill of 30 days.</li>
+      <li><b>Snowflake model:</b> raw, staging, marts. Use a small virtual warehouse with auto-suspend; show one caching or clustering experiment and one time-travel recovery.</li>
+      <li><b>SLA logic:</b> breach, near-breach, escalation level per issue, owner workload. Write the rules as tested SQL, not Excel logic.</li>
+      <li><b>Pipeline observability:</b> a <code>pipeline_runs</code> table (start, end, rows, status), freshness and volume checks, schema-drift detection. Send alerts to a mock Teams/e-mail webhook.</li>
+      <li><b>Failure drills (3):</b> late source file, schema change, duplicate delivery. For each, write an entry in <code>INCIDENTS.md</code>: symptom, detection, root cause, fix, prevention.</li>
+      <li><b>Runbook:</b> <code>RUNBOOK.md</code> with "pipeline red" steps a colleague could follow at 9 am.</li>
+      <li><b>Docs and demo:</b> README, diagram, 2-min demo, LinkedIn post #3. Add the Azure ↔ AWS mapping page.</li>
+      <li><b>Optional add-on (cut first):</b> read-only text-to-SQL over the P1 marts with SQL guardrails and a 30-question eval. Only if weeks 17–18 are on schedule.</li>
+    </ol>
+    <h4>Proof artifacts and numbers to publish</h4>
+    <p>DAG success rate over a 30-day backfill, mean detection time for each injected failure, Snowflake credits used for the run, alert count, incident log with 3 post-mortems.</p>
+    <h4>JD lines it satisfies</h4>
+    <p class="small">Airflow and Snowflake · monitoring, logging, error handling and automated recovery · SLA ownership · documentation · production support mindset.</p>
+    <h4>Interview story</h4>
+    <p class="small">"At work I tracked SLAs on issues by hand. I automated it as a daily pipeline with retries, freshness checks and alerts, then broke it three ways on purpose and wrote the post-mortems."</p>
+  </div>
+</section>
+
+<section id="weeks">
+  <h2>5. Week-by-week plan (tick as you go)</h2>
+  <p class="muted small">Weekly rhythm: ~10 hrs on weekdays (2 hrs/day, office hours only on CMC-Ops learning; public repos on your own laptop) and ~5 hrs at the weekend. Progress saves in this browser. Missed a week? Do not stack two; drop the item marked <i>cut</i> and carry the rest.</p>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button id="openAll">Expand all</button><button id="closeAll">Collapse all</button><button id="resetAll">Reset ticks</button></div>
+  <div id="weeksList"></div>
+</section>
+
+<section id="repo">
+  <h2>6. Repo standard — every project must have this</h2>
+  <div class="grid2">
+    <div class="box">
+<pre>project/
+├─ README.md        problem, context, architecture, how to run
+├─ docs/
+│  ├─ adr/          one file per decision
+│  ├─ defects.md    seeded defects + the test that catches each
+│  └─ diagrams/
+├─ src/ · sql/ · tests/
+├─ METRICS.md       reproducible numbers
+├─ RUNBOOK.md       what to do when it fails
+├─ INCIDENTS.md     post-mortems (P3)
+├─ AI_LOG.md        what AI wrote, what you changed, why
+├─ docker-compose.yml
+└─ .github/workflows/ci.yml</pre>
+    </div>
+    <div class="box">
+      <h4 style="margin-top:4px">README must open with</h4>
+      <ol>
+        <li>Business problem in 3 lines, naming the real-world origin ("modelled on a migration I worked on").</li>
+        <li>Architecture picture.</li>
+        <li>One command to run it.</li>
+        <li>Results table with real numbers.</li>
+        <li>What you would do next and what you cut.</li>
+      </ol>
+      <h4>Commit habits</h4>
+      <ul><li>Small, daily commits; PRs even when alone.</li><li>Tests in the same commit as the feature.</li><li>A one-line message that says why.</li></ul>
+    </div>
+  </div>
+  <p><b>AI-use rule:</b> write the first pass of ingestion, SQL and tests yourself. Use AI for review, explanation and boilerplate, and log it. At week 7 and week 14, record yourself explaining a random file with no notes.</p>
+</section>
+
+<section id="resume">
+  <h2>7. Resume and LinkedIn changes (drafts — fill with your real numbers)</h2>
+  <div class="grid2">
+    <div class="box">
+      <h4 style="margin-top:4px">Headline</h4>
+      <p>Data Engineer | SQL · Python · PySpark · Databricks · Azure · AWS | Construction and ERP data, 7+ yrs</p>
+      <h4>Summary draft</h4>
+      <p class="small">Data professional with 7+ years across construction project controls, ERP migration and finance. Build reliable pipelines and data models in Python, SQL, PySpark and Databricks, with data-quality testing, CI and monitoring. Rebuilt production patterns as public projects with measured results. IIT Madras BS Data Science (CGPA 8.0).</p>
+    </div>
+    <div class="box">
+      <h4 style="margin-top:4px">Remove or move</h4>
+      <ul class="small"><li>Move IIT Madras above the B.Com.</li><li>Drop Google Data Analytics and IBM Python certificates from the resume (entry-level signal); keep them on LinkedIn.</li><li>Keep AZ-900; add Databricks Data Engineer Associate once passed.</li><li>Move "Learning: Python" out; show Python in skills with proof from P1.</li></ul>
+    </div>
+  </div>
+  <h3>Projects section (use only after the project is public)</h3>
+  <ul>
+    <li><b>Project Controls Data Platform</b> — Python ingestion (files + REST API, retries, idempotent loads), Postgres star schema, dbt tests, CI. Caught [x/y] seeded defects; cut slowest query from [A] to [B] s.</li>
+    <li><b>ERP Migration Reconciliation Lakehouse</b> — PySpark on Databricks, Delta SCD2, ADF orchestration, AWS S3/Athena/Glue comparison leg. Detected [x/y] seeded mismatches; tuning cut runtime from [A] to [B].</li>
+    <li><b>Issue-SLA Monitor</b> — Airflow, Snowflake, freshness and drift alerts, runbook, 3 incident post-mortems.</li>
+  </ul>
+  <h3>Rewrite the PS Group and ADMS bullets as engineering outcomes</h3>
+  <ul class="small">
+    <li>Built the SQL layer and Power BI models over ACC data for [N] projects, refreshed [daily]; cut manual reporting from [A] hrs to [B] hrs per cycle.</li>
+    <li>Converted unstructured site updates into a standard schema with validation rules; [x]% of rows now pass without manual fixes.</li>
+    <li>Validated GL, master data and stock migration for a Business Central rollout; reconciled [N] items and [N] GL accounts, resolving [x] discrepancies with the DBA team.</li>
+  </ul>
+  <p class="small muted">Square-bracket values are placeholders. Replace them with numbers you can defend, or leave the clause out.</p>
+</section>
+
+<section id="apply">
+  <h2>8. Kolkata application funnel</h2>
+  <div class="tw"><table>
+    <tr><th>Phase</th><th>Weeks</th><th>Action</th></tr>
+    <tr><td>Warm-up</td><td>6–7</td><td>Resume v2 ready; LinkedIn headline set to Data Engineer; open-to-work visible to recruiters only</td></tr>
+    <tr><td>Start</td><td>8</td><td>5 tailored applications a week, each one with the JD's top 5 skills mirrored in the resume summary and a link to the matching project</td></tr>
+    <tr><td>Referrals</td><td>10–12</td><td>10 messages per week to people at target firms with the P1 link and a specific question about their team</td></tr>
+    <tr><td>Intensify</td><td>14–18</td><td>Add P2 and the Databricks cert to the pitch; target roles that name PySpark, Databricks or Azure</td></tr>
+    <tr><td>Close</td><td>19–20</td><td>Negotiate; 90-day notice strategy and handover plan from the main roadmap</td></tr>
+  </table></div>
+  <h3>Who to target first</h3>
+  <ul>
+    <li><b>Active Kolkata listings seen in the scrape:</b> PwC Acceleration Center India, IBM, LTM, Tata Consultancy Services, Genpact, Accenture, Grant Thornton; also Adobe, Atlassian, Bentley Systems, IFS, WTW, Xerox and Infosys once each.</li>
+    <li><b>From the main roadmap:</b> EY GDS, Deloitte, TCG Digital, Rockwell.</li>
+    <li><b>Domain fit:</b> Bentley Systems and IFS sell to infrastructure and asset-heavy clients. Your construction-data story is strongest there.</li>
+  </ul>
+  <p class="small muted">Roles asked 3–7 years most often; apply to roles asking up to ~9 years if they name your stack. Only 2 Kolkata listings showed pay, so check AmbitionBox before negotiating.</p>
+</section>
+
+<section id="interview">
+  <h2>9. Interview prep by skill</h2>
+  <div class="tw"><table>
+    <tr><th>Topic</th><th>Questions you must answer from your own repos</th></tr>
+    <tr><td>SQL</td><td>Top-N per group, running totals, dedupe with <code>row_number</code>, gaps and islands, why this query is slow, when an index will not help</td></tr>
+    <tr><td>Python</td><td>Make this function idempotent; handle a retry; test a function that calls an API; read a 5 GB file without loading it all</td></tr>
+    <tr><td>Modelling</td><td>Grain of <code>fact_issue</code>; SCD2 vs overwrite; how to model late-arriving data; star vs normalised</td></tr>
+    <tr><td>Data quality</td><td>Fail-fast vs quarantine; how you know a pipeline is silently wrong; reconcile source and target counts</td></tr>
+    <tr><td>Spark / Databricks</td><td>Shuffle, skew, broadcast join, small-files problem, <code>MERGE</code>, medallion trade-offs, how you cut runtime in P2</td></tr>
+    <tr><td>Orchestration</td><td>Retries vs SLA; idempotent tasks; backfill; what happens when the source is late (P3)</td></tr>
+    <tr><td>Design case</td><td>"Design a daily pipeline for 200 sites sending Excel updates." Use P1 as the template: ingest, validate, quarantine, model, monitor</td></tr>
+    <tr><td>AI-assisted rounds</td><td>Review flawed code aloud; narrate a 60-min build; say what AI got wrong in your own repos (from <code>AI_LOG.md</code>)</td></tr>
+    <tr><td>Behavioural (STAR)</td><td>Five stories: stakeholder conflict over a number; a data fix that changed a decision; an automation with hours saved; a mistake and recovery; influencing management through a dashboard</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>10. Risks and pre-agreed cuts</h2>
+  <div class="tw"><table>
+    <tr><th>Risk</th><th>Response</th></tr>
+    <tr><td>Behind schedule at week 4 or 8</td><td>Cut dbt to plain SQL; drop the Power BI polish; ship P1 as-is and keep the applications on schedule</td></tr>
+    <tr><td>Behind at week 14</td><td>Skip ADF depth (one pipeline); skip the AWS write-up; keep Databricks and the reconciliation marts</td></tr>
+    <tr><td>P3 not finished by week 18</td><td>Ship Airflow plus Snowflake load plus 1 incident post-mortem; drop text-to-SQL</td></tr>
+    <tr><td>Few recruiter screens by week 12</td><td>Ask a working data engineer to review the resume; shift to referrals; widen to remote roles</td></tr>
+    <tr><td>IP exposure</td><td>Fresh code on your own laptop, synthetic data only, no screenshots from PS Group or ADMS systems; check the appointment-letter IP clause first</td></tr>
+    <tr><td>AWS bill surprise</td><td>Set a billing alarm and a budget before creating anything; use free-tier services; delete Redshift and Glue resources the same day</td></tr>
+    <tr><td>Small Kolkata sample (n=40)</td><td>Re-run the scraper in week 6 and week 12 and adjust skill priorities if the order changes</td></tr>
+  </table></div>
+</section>
+</main>
+
+<script>
+const START=new Date(2026,11,7); // Mon 7 Dec 2026, week 1
+const K={b:"build",l:"learn",p:"proof",a:"apply"};
+// [week, focus, [ [kind, text], ... ]]
+const W=[
+[1,"Setup and SQL/Python foundation",[["l","Python refresher (functions, modules, errors, logging) with no AI"],["l","SQL 50: problems 1–10; windows and CTE reading"],["b","P1: create repo, README with business problem, folder skeleton, first commit"],["b","P1: write the data-spec (tables, defect catalogue outline)"],["p","Check appointment-letter IP clause; ask what can be shown publicly"],["p","Checkpoint W1: JD tally done (scrape complete) — tick when reviewed"]]],
+[2,"Synthetic data + Python classes/tests",[["l","Python: classes, typing, pandas, pytest basics"],["l","SQL 50: problems 11–20"],["b","P1: seeded generator for Excel MIS, procurement, issues and RFIs"],["b","P1: write docs/defects.md with each seeded defect"],["p","Test that the same seed gives identical output"]]],
+[3,"Ingestion",[["l","SQL windows and CTEs; Python requests, JSON, retries"],["l","SQL 50: problems 21–30"],["b","P1: raw-layer file ingestion, idempotent via row hash, with pytest"],["b","P1: mock API + paginated, retrying API ingestion with high-water mark"],["p","Restart-after-failure test passes"]]],
+[4,"Data quality + SQL performance",[["l","Use The Index, Luke: indexes and query plans"],["l","SQL 50: problems 31–40"],["b","P1: 6 DQ check types, quarantine table, run summary table"],["p","Rebuild one module from a blank file (AI explain-only); diff with original"],["p","Checkpoint W4: ingestion written without AI; SQL 50 at 25+ (else drop dbt depth)"]]],
+[5,"Modelling",[["l","Kimball Data Warehouse Toolkit ch. 1–4"],["l","SQL 50: problems 41–50"],["b","P1: star-schema ERD, grain written for every fact"],["b","P1: build dimension and fact tables in SQL"],["p","Draw a star schema from a new business process in 20 min, timed"]]],
+[6,"Transform, Docker, CI",[["l","dbt Fundamentals (one week only)"],["l","Docker: one Dockerfile + Compose for Postgres and ingestion"],["b","P1: staging + marts + dbt tests (or plain SQL + pytest if short)"],["b","P1: GitHub Actions running pytest and data tests; add the badge"],["p","SQL tuning: slowest query before/after in METRICS.md"],["a","Re-run the scraper; check if the skill order changed"]]],
+[7,"Dashboard, docs, resume v2",[["b","P1: Power BI on marts (progress, issue ageing, SLA, DQ page) — 1 day"],["b","P1: README, architecture diagram, 3 ADRs, AI_LOG.md"],["b","P1: 2-min demo video"],["p","Explain-every-line recording of a random file"],["a","Resume v2 and LinkedIn headline (use section 7 drafts; real numbers only)"]]],
+[8,"P1 public and applications start",[["b","P1: make repo public; LinkedIn build-log post #1"],["a","Send first 5 tailored applications (Kolkata roles)"],["a","Set notice line: \"90 days, negotiable\""],["p","Checkpoint W8: P1 public with CI; resume v2 live; 5 applications sent"]]],
+[9,"Spark basics + P2 data",[["l","AWS (2 hrs): create free-tier account, set a billing alarm and budget first; IAM basics; S3 buckets and prefixes"],["l","PySpark on Databricks Free Edition: DataFrames, transformations vs actions"],["b","P2: synthetic legacy vs ERP generator (items, stock movements, GL) with seeded mismatches"],["b","P2: write docs/mismatch_catalogue.md"],["a","5 tailored applications"]]],
+[10,"Bronze layer + referrals",[["l","AWS (2 hrs): upload P1 files to S3; query them with Athena (Parquet vs CSV, cost per query)"],["l","Spark joins, partitions, broadcast; Delta Lake basics"],["b","P2: bronze ingestion with schema enforcement and rejects table"],["a","Message 10 people at target firms with the P1 link"],["a","5 tailored applications"]]],
+[11,"Silver + SCD2",[["l","AWS (2 hrs): Glue Data Catalog and crawler on the S3 data"],["b","P2: silver standardisation (code map, unit conversion, purity)"],["b","P2: item master SCD2 with Delta MERGE; late-arriving change test"],["b","P2: incremental loads with watermark; re-run changes nothing"],["a","5 tailored applications"]]],
+[12,"Gold + reconciliation",[["l","AWS (2 hrs): write one Glue (PySpark) job that repeats a P2 silver step"],["b","P2: gold reconciliation marts and variance explanation"],["b","P2: scorecard; confirm every seeded mismatch is flagged"],["p","Mock interview: SQL live round, timed"],["a","5 tailored applications"],["p","Checkpoint W12: 3+ recruiter screens (else resume review + more referrals)"]]],
+[13,"Performance + ADF",[["l","AWS (2 hrs): load marts into Redshift Serverless (or Athena tables); note the cost; delete resources after"],["b","P2: tuning with measured before/after (small files, skew, broadcast, OPTIMIZE)"],["l","Microsoft Learn ADF path: pipelines, parameters, triggers"],["b","P2: ADF pipeline with run-date parameter, trigger and retry"],["a","5 tailored applications"]]],
+[14,"P2 public",[["b","P2: README, run log, cost note, ADR comparing Databricks vs Glue on runtime, code and cost"],["p","Say the Azure ↔ AWS service mapping aloud from memory (ADLS/S3, ADF/Glue+Step Functions, Synapse/Redshift)"],["b","P2: public repo; LinkedIn post #2"],["p","Mock PySpark/Azure technical round"],["l","Databricks Associate: 2 full practice tests"],["a","5 tailored applications"]]],
+[15,"Cert + P3 start",[["p","Sit Databricks Data Engineer Associate (not within 7 days of an IITM exam)"],["l","Airflow basics in Docker Compose"],["b","P3: daily snapshot generator from P1 issues"],["b","P3: Airflow DAG skeleton with retries, SLA and backfill"],["a","5 tailored applications"]]],
+[16,"Snowflake + SLA logic",[["l","Snowflake free trial: warehouses, stages, time travel"],["b","P3: Snowflake raw/staging/marts; SLA, breach and escalation rules as tested SQL"],["p","Checkpoint W16: 2+ technical rounds; cert passed (else pivot per main roadmap)"],["a","5 tailored applications"]]],
+[17,"Observability + incidents",[["l","AWS (2 hrs): schedule the P3 extract with EventBridge or a Lambda, writing to S3 (optional, cut first)"],["b","P3: pipeline_runs table, freshness, volume and schema-drift checks, mock alerts"],["b","P3: 3 failure drills with INCIDENTS.md post-mortems"],["b","P3: RUNBOOK.md"],["p","Data design case #1: construction star schema + incremental loads"],["a","5 tailored applications"]]],
+[18,"P3 public (+ optional GenAI)",[["b","P3: README, diagram, demo, Azure↔AWS mapping page; LinkedIn post #3"],["b","Optional (cut first): read-only text-to-SQL on P1 marts, 30-question eval"],["p","Data design case #2: idempotency, late data, backfills"],["a","5 tailored applications"]]],
+[19,"Interview conversion",[["p","Write 5 STAR stories from your real work"],["p","AI-assisted coding mock: 60-min timed build, narrate aloud"],["p","Data design case #3: data-quality framework"],["a","Follow up on every open process; 5 new applications"]]],
+[20,"Offer and exit plan",[["a","Negotiate: use AmbitionBox ranges; compare against the 1.3x relocation rule from the main roadmap"],["p","Prepare early-release proposal and CMC-Ops handover document"],["p","Checkpoint W20: 1 offer ≥ ₹10 LPA (else extend 8 weeks and add remote-only search)"]]]
+];
+const KEY="kolkata-path-v2";let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const fmt=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const total=W.reduce((n,w)=>n+w[2].length,0);
+function render(){
+  const now=new Date(),cur=Math.floor((now-START)/6048e5)+1;
+  document.getElementById("weeksList").innerHTML=W.map(([n,f,items])=>{
+    const s=new Date(START.getTime()+(n-1)*6048e5),e=new Date(s.getTime()+6*864e5);
+    const done=items.filter((_,i)=>S[n+"-"+i]).length;
+    return `<details ${n===Math.min(Math.max(cur,1),20)?"open":""} data-w="${n}"><summary>Week ${n} · ${f}<span class="wk">${fmt(s)}–${fmt(e)}${cur===n?" · this week":""}</span><span class="pc">${done}/${items.length}</span></summary><div class="in">${
+      items.map(([k,t],i)=>{const id=n+"-"+i,on=S[id];return `<label class="item ${on?"done":""}"><input type="checkbox" data-id="${id}" ${on?"checked":""}><span class="t"><span class="kind ${K[k]}">${K[k]}</span>${t}</span></label>`}).join("")
+    }</div></details>`}).join("");
+  const d=Object.values(S).filter(Boolean).length,p=Math.round(100*d/total);
+  document.getElementById("ovBar").style.width=p+"%";document.getElementById("ovTxt").textContent=d+"/"+total+" · "+p+"%";
+}
+document.addEventListener("change",e=>{
+  if(e.target.matches("input[data-id]")){S[e.target.dataset.id]=e.target.checked;localStorage.setItem(KEY,JSON.stringify(S));
+    const open=[...document.querySelectorAll("#weeksList details[open]")].map(x=>x.dataset.w);render();
+    document.querySelectorAll("#weeksList details").forEach(x=>x.open=open.includes(x.dataset.w));}
+});
+document.getElementById("openAll").onclick=()=>document.querySelectorAll("#weeksList details").forEach(x=>x.open=true);
+document.getElementById("closeAll").onclick=()=>document.querySelectorAll("#weeksList details").forEach(x=>x.open=false);
+document.getElementById("resetAll").onclick=()=>{if(confirm("Clear all ticks?")){S={};localStorage.removeItem(KEY);render()}};
+render();
+</script>
+</body>
+</html>
